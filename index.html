@@ -1,249 +1,1398 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frostline Nation — Staff Handbook v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&family=Cabinet+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700&family=Playfair+Display:ital@0;1&display=swap');
+:root {
+  --frost-50:  #f0f7ff;
+  --frost-100: #daeeff;
+  --frost-200: #b3daff;
+  --frost-400: #5eb8ff;
+  --frost-500: #2d9de5;
+  --frost-700: #1262a8;
+  --frost-900: #061529;
+  --frost-950: #030d1a;
+  --ice:       #e8f4ff;
+  --midnight:  #08111f;
+  --charcoal:  #0f1d2e;
+  --panel:     #111d2d;
+  --border:    rgba(94,184,255,0.12);
+  --border-hi: rgba(94,184,255,0.28);
+  --text-pri:  #e8f4ff;
+  --text-sec:  #94c4e8;
+  --text-dim:  #4a7da8;
+  --red:       #ff4d6a;
+  --red-bg:    rgba(255,77,106,0.08);
+  --red-border:rgba(255,77,106,0.25);
+  --green:     #3ddc84;
+  --green-bg:  rgba(61,220,132,0.07);
+  --green-border:rgba(61,220,132,0.22);
+  --amber:     #ffbf47;
+  --amber-bg:  rgba(255,191,71,0.08);
+  --amber-border:rgba(255,191,71,0.25);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
-.hb{max-width:680px;margin:0 auto;padding:1.5rem 0 2rem;font-family:'Syne',sans-serif}
-.hb-cover{background:#0a1628;border-radius:var(--border-radius-lg);padding:2.5rem 2rem;text-align:center;margin-bottom:2rem}
-.hb-cover-snow{font-size:32px;color:#5eb8ff;margin-bottom:.75rem}
-.hb-cover-title{font-size:26px;font-weight:700;color:#fff;letter-spacing:.04em;margin-bottom:4px}
-.hb-cover-sub{font-size:13px;color:#7ecfff;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.25rem}
-.hb-cover-line{width:48px;height:1.5px;background:#5eb8ff;margin:.75rem auto;opacity:.5}
-.hb-cover-desc{font-size:12px;color:#7ecfff;opacity:.7;font-style:italic}
-.hb-toc{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:2rem}
-.hb-toc-title{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:12px}
-.hb-toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
-.hb-toc-item{display:flex;align-items:center;gap:8px;padding:4px 0}
-.hb-toc-num{font-size:11px;font-weight:700;color:#185FA5;min-width:20px}
-.hb-toc-label{font-size:12px;color:var(--color-text-secondary)}
-.hb-section{margin-bottom:2.5rem}
-.hb-section-header{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1.5px solid #B5D4F4}
-.hb-section-num{width:32px;height:32px;border-radius:50%;background:#0a1628;color:#5eb8ff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.hb-section-title{font-size:17px;font-weight:700;color:#0C447C}
-.hb-qa{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;margin-bottom:10px}
-.hb-q{display:flex;align-items:flex-start;gap:12px;padding:.9rem 1.1rem;cursor:pointer;background:var(--color-background-primary);user-select:none}
-.hb-q:hover{background:var(--color-background-secondary)}
-.hb-q-badge{font-size:10px;font-weight:700;letter-spacing:.08em;color:#0C447C;background:#E6F1FB;border:0.5px solid #B5D4F4;border-radius:4px;padding:2px 7px;flex-shrink:0;margin-top:1px}
-.hb-q-text{font-size:13px;font-weight:500;color:var(--color-text-primary);flex:1;line-height:1.5}
-.hb-q-arrow{font-size:12px;color:var(--color-text-tertiary);flex-shrink:0;margin-top:2px;transition:transform .2s}
-.hb-q-arrow.open{transform:rotate(180deg)}
-.hb-a{display:none;padding:.85rem 1.1rem .9rem 2.75rem;border-top:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
-.hb-a.open{display:block}
-.hb-a-text{font-size:13px;color:var(--color-text-secondary);line-height:1.75}
-.hb-a-text strong{color:var(--color-text-primary);font-weight:500}
-.hb-warn{background:#FCEBEB;border:0.5px solid #F7C1C1;border-radius:var(--border-radius-md);padding:.65rem 1rem;margin-top:8px;font-size:12px;color:#791F1F;line-height:1.6}
-.hb-tip{background:#E6F1FB;border:0.5px solid #B5D4F4;border-radius:var(--border-radius-md);padding:.65rem 1rem;margin-top:8px;font-size:12px;color:#0C447C;line-height:1.6}
-.hb-success{background:#EAF3DE;border:0.5px solid #C0DD97;border-radius:var(--border-radius-md);padding:.65rem 1rem;margin-top:8px;font-size:12px;color:#27500A;line-height:1.6}
-.hb-footer{text-align:center;padding-top:1.5rem;border-top:0.5px solid var(--color-border-tertiary);font-size:11px;color:var(--color-text-tertiary);letter-spacing:.06em}
-.hb-badge-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.hb-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;border:0.5px solid}
-.hb-badge-blue{color:#0C447C;background:#E6F1FB;border-color:#B5D4F4}
-.hb-badge-red{color:#791F1F;background:#FCEBEB;border-color:#F7C1C1}
-.hb-badge-green{color:#27500A;background:#EAF3DE;border-color:#C0DD97}
-.hb-badge-amber{color:#633806;background:#FAEEDA;border-color:#FAC775}
+
+body {
+  background: var(--midnight);
+  color: var(--text-pri);
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── Scanline texture overlay ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══════════════════════════════════════
+   COVER
+═══════════════════════════════════════ */
+.cover {
+  position: relative;
+  background: linear-gradient(145deg, #0a1c30 0%, #061529 60%, #030d1a 100%);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius-xl);
+  padding: 3.5rem 2.5rem 3rem;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+}
+
+/* Frost crystalline glow */
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%; transform: translateX(-50%);
+  width: 400px; height: 400px;
+  background: radial-gradient(ellipse, rgba(94,184,255,0.09) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Corner accent lines */
+.cover::after {
+  content: '';
+  position: absolute;
+  top: 16px; left: 16px; right: 16px; bottom: 16px;
+  border: 1px solid rgba(94,184,255,0.06);
+  border-radius: calc(var(--radius-xl) - 4px);
+  pointer-events: none;
+}
+
+.cover-snowflake {
+  font-size: 44px;
+  margin-bottom: 1.25rem;
+  display: block;
+  filter: drop-shadow(0 0 18px rgba(94,184,255,0.5));
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%,100%{ filter: drop-shadow(0 0 14px rgba(94,184,255,0.4)); }
+  50%    { filter: drop-shadow(0 0 28px rgba(94,184,255,0.7)); }
+}
+
+.cover-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--frost-400);
+  opacity: .7;
+  margin-bottom: .6rem;
+}
+
+.cover-title {
+  font-family: 'Fraunces', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-pri);
+  letter-spacing: -.01em;
+  line-height: 1.1;
+  margin-bottom: .35rem;
+}
+
+.cover-title span {
+  color: var(--frost-400);
+}
+
+.cover-subtitle {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--frost-400);
+  margin-bottom: 1.75rem;
+}
+
+.cover-divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--frost-400), transparent);
+  margin: 0 auto 1.5rem;
+}
+
+.cover-meta {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.cover-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cover-tag::before {
+  content: '◆';
+  color: var(--frost-700);
+  font-size: 7px;
+}
+
+/* ═══════════════════════════════════════
+   VERSION BADGE + CHANGELOG
+═══════════════════════════════════════ */
+.version-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: .6rem 1rem;
+  margin-bottom: 2rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+}
+
+.v-badge {
+  background: var(--frost-700);
+  color: var(--frost-100);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.v-text {
+  color: var(--text-dim);
+  flex: 1;
+}
+
+.v-date {
+  color: var(--text-dim);
+  opacity: .6;
+}
+
+/* ═══════════════════════════════════════
+   TABLE OF CONTENTS
+═══════════════════════════════════════ */
+.toc {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.toc-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 1rem;
+}
+
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 1rem;
+}
+
+.toc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.toc-row:hover {
+  background: rgba(94,184,255,0.06);
+}
+
+.toc-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--frost-500);
+  min-width: 22px;
+  font-weight: 500;
+}
+
+.toc-name {
+  font-size: 12.5px;
+  color: var(--text-sec);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════
+   SECTIONS
+═══════════════════════════════════════ */
+.section {
+  margin-bottom: 3rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-hi);
+  position: relative;
+}
+
+/* Faint glow line at the bottom border */
+.section-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px; left: 0;
+  width: 80px; height: 1px;
+  background: var(--frost-400);
+  opacity: .5;
+}
+
+.section-num {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg, var(--frost-700), var(--frost-500));
+  color: #fff;
+  border-radius: 50%;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 14px rgba(94,184,255,0.25);
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-pri);
+  letter-spacing: -.01em;
+}
+
+.section-icon {
+  margin-left: auto;
+  font-size: 18px;
+  opacity: .35;
+}
+
+/* ═══════════════════════════════════════
+   Q&A CARDS
+═══════════════════════════════════════ */
+.qa {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 8px;
+  transition: border-color .2s;
+}
+
+.qa:hover {
+  border-color: var(--border-hi);
+}
+
+.qa.open {
+  border-color: rgba(94,184,255,0.22);
+}
+
+.q {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: .9rem 1.1rem;
+  cursor: pointer;
+  background: var(--panel);
+  user-select: none;
+  transition: background .15s;
+}
+
+.q:hover {
+  background: #152034;
+}
+
+.qa.open .q {
+  background: #122030;
+}
+
+.q-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  color: var(--frost-400);
+  background: rgba(94,184,255,0.08);
+  border: 1px solid rgba(94,184,255,0.2);
+  border-radius: 4px;
+  padding: 2px 6px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.q-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-pri);
+  flex: 1;
+  line-height: 1.5;
+}
+
+.q-chevron {
+  color: var(--text-dim);
+  font-size: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: transform .25s cubic-bezier(.4,0,.2,1);
+}
+
+.qa.open .q-chevron {
+  transform: rotate(180deg);
+}
+
+.a {
+  display: none;
+  padding: .9rem 1.1rem 1rem 2.8rem;
+  border-top: 1px solid var(--border);
+  background: #0a1929;
+  animation: slide-down .2s ease;
+}
+
+.a.open {
+  display: block;
+}
+
+@keyframes slide-down {
+  from { opacity:0; transform:translateY(-4px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.a-text {
+  font-size: 13px;
+  color: var(--text-sec);
+  line-height: 1.8;
+}
+
+.a-text strong {
+  color: var(--text-pri);
+  font-weight: 600;
+}
+
+.a-text br { margin-bottom: .25rem; }
+
+/* ═══════════════════════════════════════
+   CALLOUT BOXES
+═══════════════════════════════════════ */
+.callout {
+  border-radius: var(--radius-sm);
+  padding: .7rem 1rem;
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  display: flex;
+  gap: 8px;
+}
+
+.callout-icon {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.callout.warn {
+  background: var(--red-bg);
+  border: 1px solid var(--red-border);
+  color: #ff9aaa;
+}
+
+.callout.tip {
+  background: rgba(94,184,255,0.06);
+  border: 1px solid rgba(94,184,255,0.18);
+  color: var(--frost-200);
+}
+
+.callout.success {
+  background: var(--green-bg);
+  border: 1px solid var(--green-border);
+  color: #8eefc0;
+}
+
+.callout.note {
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-border);
+  color: #ffd28a;
+}
+
+/* ═══════════════════════════════════════
+   BADGES
+═══════════════════════════════════════ */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+
+.badge-red   { color: #ff9aaa; background: var(--red-bg);   border-color: var(--red-border);   }
+.badge-blue  { color: var(--frost-200); background: rgba(94,184,255,0.07); border-color: rgba(94,184,255,0.2); }
+.badge-green { color: #8eefc0; background: var(--green-bg); border-color: var(--green-border); }
+.badge-amber { color: #ffd28a; background: var(--amber-bg); border-color: var(--amber-border); }
+.badge-dim   { color: var(--text-dim);  background: rgba(255,255,255,0.03); border-color: var(--border); }
+
+/* ═══════════════════════════════════════
+   HIERARCHY TABLE
+═══════════════════════════════════════ */
+.hierarchy {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.hier-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: .6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  transition: background .12s;
+}
+
+.hier-row:last-child { border-bottom: none; }
+.hier-row:hover { background: rgba(94,184,255,0.04); }
+
+.hier-rank {
+  width: 32px;
+  text-align: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.hier-info { flex: 1; }
+
+.hier-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-pri);
+}
+
+.hier-desc {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  margin-top: 1px;
+}
+
+.hier-level {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .1em;
+  color: var(--frost-700);
+  background: rgba(94,184,255,0.07);
+  border: 1px solid rgba(94,184,255,0.15);
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+/* ═══════════════════════════════════════
+   ESCALATION STEPS
+═══════════════════════════════════════ */
+.steps {
+  margin-top: 10px;
+  counter-reset: step;
+}
+
+.step {
+  display: flex;
+  gap: 12px;
+  padding: .55rem 0;
+  align-items: flex-start;
+  position: relative;
+}
+
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 13px;
+  top: 30px;
+  bottom: -4px;
+  width: 1px;
+  background: var(--border);
+}
+
+.step-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--charcoal);
+  border: 1px solid var(--border-hi);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--frost-400);
+  flex-shrink: 0;
+  counter-increment: step;
+  position: relative;
+  z-index: 1;
+}
+
+.step-text {
+  font-size: 13px;
+  color: var(--text-sec);
+  padding-top: 4px;
+  line-height: 1.5;
+}
+
+.step-text strong { color: var(--text-pri); }
+
+/* ═══════════════════════════════════════
+   COMMAND TABLE
+═══════════════════════════════════════ */
+.cmd-table {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.cmd-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 90px;
+  gap: 1px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cmd-row:last-child { border-bottom: none; }
+
+.cmd-row.header {
+  background: rgba(94,184,255,0.06);
+}
+
+.cmd-cell {
+  padding: .5rem .85rem;
+  font-size: 12px;
+  color: var(--text-sec);
+}
+
+.cmd-row.header .cmd-cell {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.cmd-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 11.5px;
+  color: var(--frost-400);
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+.footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.footer-left {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: var(--text-dim);
+}
+
+.footer-right {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--text-dim);
+  opacity: .5;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 520px) {
+  .toc-grid { grid-template-columns: 1fr; }
+  .cmd-row  { grid-template-columns: 130px 1fr; }
+  .cmd-row .cmd-cell:last-child { display: none; }
+  .cover-title { font-size: 28px; }
+}
 </style>
+</head>
+<body>
+<div class="wrapper">
 
-<div class="hb">
-<h2 class="sr-only">Frostline Nation expanded staff handbook version 2</h2>
-
-<div class="hb-cover">
-  <div class="hb-cover-snow">❄</div>
-  <div class="hb-cover-title">Frostline Nation</div>
-  <div class="hb-cover-sub">Staff Handbook — Version 2.0</div>
-  <div class="hb-cover-line"></div>
-  <div class="hb-cover-desc">Discord Community · For staff use only · April 2026</div>
-</div>
-
-<div class="hb-toc">
-  <div class="hb-toc-title">Contents</div>
-  <div class="hb-toc-grid">
-    <div class="hb-toc-item"><span class="hb-toc-num">01</span><span class="hb-toc-label">Getting started</span></div>
-    <div class="hb-toc-item"><span class="hb-toc-num">02</span><span class="hb-toc-label">Roles & permissions</span></div>
-    <div class="hb-toc-item"><span class="hb-toc-num">03</span><span class="hb-toc-label">Moderation & behaviour</span></div>
-    <div class="hb-toc-item"><span class="hb-toc-num">04</span><span class="hb-toc-label">Blacklist & punishments</span></div>
-    <div class="hb-toc-item"><span class="hb-toc-num">05</span><span class="hb-toc-label">Ticket system</span></div>
-    <div class="hb-toc-item"><span class="hb-toc-num">06</span><span class="hb-toc-label">Communication standards</span></div>
-    <div class="hb-toc-item"><span class="hb-toc-num">07</span><span class="hb-toc-label">Events & announcements</span></div>
-    <div class="hb-toc-item"><span class="hb-toc-num">08</span><span class="hb-toc-label">Bot commands</span></div>
-    <div class="hb-toc-item"><span class="hb-toc-num">09</span><span class="hb-toc-label">Conflict resolution</span></div>
-    <div class="hb-toc-item"><span class="hb-toc-num">10</span><span class="hb-toc-label">Activity & resignation</span></div>
-    <div class="hb-toc-item"><span class="hb-toc-num">11</span><span class="hb-toc-label">Social media & branding</span></div>
-    <div class="hb-toc-item"><span class="hb-toc-num">12</span><span class="hb-toc-label">Zero tolerance policies</span></div>
+<!-- ░░ COVER ░░ -->
+<div class="cover">
+  <span class="cover-snowflake">❄</span>
+  <div class="cover-eyebrow">Discord Community · Staff Internal</div>
+  <div class="cover-title">Frostline <span>Nation</span></div>
+  <div class="cover-subtitle">Staff Handbook — Version 3.0</div>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <span class="cover-tag">May 2026</span>
+    <span class="cover-tag">Confidential</span>
+    <span class="cover-tag">Staff Use Only</span>
+    <span class="cover-tag">12 Sections</span>
   </div>
 </div>
 
-<!-- SECTION 1 -->
-<div class="hb-section">
-  <div class="hb-section-header"><div class="hb-section-num">1</div><div class="hb-section-title">Getting started</div></div>
-
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What do I do first after receiving my staff role?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Read this handbook cover to cover before doing anything else. Once complete, post a short introduction in the staff channel, confirm you have read and understood the handbook, and wait for a senior staff member to walk you through the server layout and active cases. Do not take any moderation action until you have been cleared.<div class="hb-tip">Tip: Screenshot or bookmark this handbook. You will refer back to it often in your first few weeks.</div></div></div></div>
-
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Is there a trial period for new staff?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Yes. All new staff complete a <strong>two-week trial period</strong>. During this time senior staff observe your judgement, professionalism, and activity. Stick to warnings and mutes during your trial — escalate anything requiring a ban to a senior member. At the end of your trial you will be reviewed and either confirmed or released from the team.<div class="hb-tip">Asking questions during trial is a sign of good judgement, not weakness. Always ask before you act if unsure.</div></div></div></div>
-
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What access do I get when I first join the team?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">New trial staff get access to the staff channels, the mod log, and basic moderation permissions such as timeout and message deletion. Full permissions including kick, ban, and role management are granted after your trial is complete and you are confirmed as a full moderator.</div></div></div>
-
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Do I need to tell members I am staff?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Your role tag makes your status visible. You never need to announce it unprompted, but you must never deny being staff if a member directly asks. Acting as staff while claiming not to be is a serious breach of trust and grounds for immediate removal.</div></div></div>
-
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Can I use my staff position in other servers?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">No. Your role and authority exist only within Frostline Nation. Claiming staff status or using your position to influence other Discord servers is not permitted and will result in demotion.<div class="hb-warn">This includes name-dropping Frostline Nation to gain advantages in other communities.</div></div></div></div>
+<!-- ░░ VERSION BAR ░░ -->
+<div class="version-bar">
+  <span class="v-badge">v3.0</span>
+  <span class="v-text">Expanded handbook — new bot commands, conflict escalation paths, and zero-tolerance clarity</span>
+  <span class="v-date">May 2026</span>
 </div>
 
-<!-- SECTION 2 -->
-<div class="hb-section">
-  <div class="hb-section-header"><div class="hb-section-num">2</div><div class="hb-section-title">Roles & permissions</div></div>
-
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What is the full staff hierarchy?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">From top to bottom:<br><br><strong>👑 Founder</strong> — Absolute authority. Final say on all decisions.<br><strong>🌟 Co-Founder</strong> — Shares leadership responsibilities with the Founder.<br><strong>⭐ Head Admin</strong> — Oversees all staff operations and escalated cases.<br><strong>🔵 Admin</strong> — Full moderation access, blacklist authority, staff management.<br><strong>🛡️ Senior Moderator</strong> — Experienced moderators handling complex cases.<br><strong>🟢 Moderator</strong> — Core moderation team with full permissions.<br><strong>🔹 Trial Moderator</strong> — New staff, limited permissions, under observation.<br><br>Always defer to those above you. Never override a decision by a higher rank without their approval.</div></div></div>
-
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Can I assign roles to members?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Only if you have explicit permission to assign that specific role. Do not hand out roles as favours. Every role assignment needs a clear reason. If in doubt, ask an Admin before assigning.<div class="hb-warn">Never assign staff roles unless directly instructed by a Founder or Head Admin.</div></div></div></div>
-
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Can I request a promotion?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Promotions are earned through performance, consistency, and trust — not requests. Repeatedly asking for a promotion reflects poorly and is unlikely to result in one. Show up, do your job well, and leadership will notice. Promotions are reviewed monthly.</div></div></div>
-
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What happens if I misuse my permissions?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Permission misuse is taken extremely seriously. Depending on the severity it may result in an immediate demotion, a formal warning, or full removal from the staff team. All moderation actions are logged and reviewed. There is no such thing as an action that goes unnoticed.<div class="hb-warn">Banning or muting members for personal reasons rather than rule violations is an immediate demotion offence.</div></div></div></div>
+<!-- ░░ TABLE OF CONTENTS ░░ -->
+<div class="toc">
+  <div class="toc-label">Contents</div>
+  <div class="toc-grid" id="toc-grid">
+    <div class="toc-row" onclick="scrollTo('s1')"><span class="toc-num">01</span><span class="toc-name">Getting Started</span></div>
+    <div class="toc-row" onclick="scrollTo('s2')"><span class="toc-num">02</span><span class="toc-name">Roles & Permissions</span></div>
+    <div class="toc-row" onclick="scrollTo('s3')"><span class="toc-num">03</span><span class="toc-name">Moderation & Behaviour</span></div>
+    <div class="toc-row" onclick="scrollTo('s4')"><span class="toc-num">04</span><span class="toc-name">Blacklist & Punishments</span></div>
+    <div class="toc-row" onclick="scrollTo('s5')"><span class="toc-num">05</span><span class="toc-name">Ticket System</span></div>
+    <div class="toc-row" onclick="scrollTo('s6')"><span class="toc-num">06</span><span class="toc-name">Communication Standards</span></div>
+    <div class="toc-row" onclick="scrollTo('s7')"><span class="toc-num">07</span><span class="toc-name">Events & Announcements</span></div>
+    <div class="toc-row" onclick="scrollTo('s8')"><span class="toc-num">08</span><span class="toc-name">Bot Commands</span></div>
+    <div class="toc-row" onclick="scrollTo('s9')"><span class="toc-num">09</span><span class="toc-name">Conflict Resolution</span></div>
+    <div class="toc-row" onclick="scrollTo('s10')"><span class="toc-num">10</span><span class="toc-name">Activity & Resignation</span></div>
+    <div class="toc-row" onclick="scrollTo('s11')"><span class="toc-num">11</span><span class="toc-name">Social Media & Branding</span></div>
+    <div class="toc-row" onclick="scrollTo('s12')"><span class="toc-num">12</span><span class="toc-name">Zero Tolerance Policies</span></div>
+  </div>
 </div>
 
-<!-- SECTION 3 -->
-<div class="hb-section">
-  <div class="hb-section-header"><div class="hb-section-num">3</div><div class="hb-section-title">Moderation & behaviour</div></div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What is the standard moderation escalation order?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">For most situations follow this order:<br><br><strong>1.</strong> Verbal warning in chat<br><strong>2.</strong> Official warning via bot<br><strong>3.</strong> Timeout / mute (duration based on severity)<br><strong>4.</strong> Kick from server<br><strong>5.</strong> Temporary ban<br><strong>6.</strong> Permanent ban<br><br>You may skip steps for severe violations such as doxxing, posting NSFW in non-NSFW channels, hate speech, or raiding — these warrant an immediate ban.<div class="hb-tip">When in doubt, go one step lower than you think is needed. It is always easier to escalate than to undo.</div></div></div></div>
+<!-- ═══════════ SECTION 1 ═══════════ -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">Getting Started</div>
+    <span class="section-icon">🚀</span>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Do I always need to give a reason for moderation actions?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Yes, without exception. Every action — warn, mute, kick, or ban — must include a clear written reason both in the bot log and in a DM to the member where possible. "No reason" is never acceptable. Clear reasons protect you, the team, and the member's right to understand what happened.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What is the very first thing I do after receiving my staff role?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Read this handbook in full before taking any action. Once complete, post a brief introduction in the staff channel, explicitly confirm you have read and understood this document, and wait for a senior staff member to walk you through the server layout and any active cases. <strong>Do not moderate anyone until you have been formally cleared.</strong>
+      <div class="callout tip"><span class="callout-icon">💡</span><span>Bookmark this handbook. You'll reference it constantly in your first few weeks — and occasionally after that too.</span></div>
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Can I moderate someone I have a personal conflict with?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">No. If you have a personal history or grievance with a member, recuse yourself immediately and ask another staff member to handle the situation. Biased moderation destroys community trust.<div class="hb-warn">Using staff powers to settle personal scores is an immediate demotion offence with no exceptions.</div></div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Is there a trial period, and what are the rules during it?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Yes — all new staff serve a <strong>two-week trial period</strong>. During this window, senior staff observe your judgement, professionalism, response times, and overall vibe. During your trial:<br><br>
+      <strong>✅ You may:</strong> issue verbal and bot warnings, mute members, respond to tickets, and assist with moderation discussions.<br>
+      <strong>❌ Do not:</strong> kick or ban members independently — escalate anything at that level to a full moderator.<br><br>
+      At the end of the trial you will be reviewed and either confirmed or respectfully released from the team.
+      <div class="callout tip"><span class="callout-icon">💡</span><span>Asking questions during trial is a sign of good judgement, not weakness. When in doubt, ask before you act.</span></div>
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What do I do if a member is threatening self-harm?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Take every report seriously, regardless of whether you think it is genuine. Respond calmly and with compassion. Do not minimise what they are saying or dismiss it as attention-seeking. Immediately notify a senior staff member or Head Admin. Provide crisis resources. Do not try to handle a mental health crisis alone — you are not a professional and you are not expected to be.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What access do I get when I first join the team?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Trial moderators receive access to staff channels, the mod log, and basic permissions — timeout and message deletion. Full permissions (kick, ban, role management) are unlocked after your trial is complete and you are confirmed as a full moderator. Access expands further with rank.
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Can staff argue with each other publicly in the server?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Absolutely not. Any disagreements between staff must stay in private staff channels or DMs. A united front is non-negotiable. Members who witness staff fighting lose confidence in the entire team and it damages the server's reputation permanently.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Do I need to tell members I'm staff?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Your role badge makes your status visible. You never need to announce it unprompted — but <strong>you must never deny being staff if a member directly asks</strong>. Claiming not to be staff while actively moderating is a serious breach of community trust and grounds for immediate removal.
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What counts as a rule violation worthy of action?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Use your judgement guided by the server rules. Common actionable violations include: harassment of any kind, hate speech or slurs, unsolicited NSFW content, spamming, doxxing, impersonation, threats, sharing malware or scam links, ban evasion, and deliberately disrupting the server. When unsure whether something crosses the line, consult a senior staff member before acting.<div class="hb-success">The test: would a reasonable person reading the conversation agree that action was needed? If yes, act. If unsure, ask.</div></div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Can I use my staff position in other Discord servers?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      No. Your authority exists exclusively within Frostline Nation. Claiming staff status elsewhere, name-dropping the server for personal advantage, or using your position to influence other communities is not permitted and will result in demotion.
+      <div class="callout warn"><span class="callout-icon">⚠️</span><span>This includes subtly implying authority in other servers. Any external leverage of your Frostline role is grounds for review.</span></div>
+    </div></div>
+  </div>
 </div>
 
-<!-- SECTION 4 -->
-<div class="hb-section">
-  <div class="hb-section-header"><div class="hb-section-num">4</div><div class="hb-section-title">Blacklist & punishments</div></div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Who can use the /blacklist command?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Only staff with a role carrying the <strong>Administrator</strong> permission. This is enforced by the bot automatically. If you believe a blacklist is warranted but lack the permission, escalate to an Admin or above and present your evidence clearly.</div></div></div>
+<!-- ═══════════ SECTION 2 ═══════════ -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">Roles & Permissions</div>
+    <span class="section-icon">🏛️</span>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What behaviour warrants a blacklist?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Blacklisting is reserved for serious offences only. Examples include:<div class="hb-badge-row"><span class="hb-badge hb-badge-red">Doxxing</span><span class="hb-badge hb-badge-red">Harassment campaigns</span><span class="hb-badge hb-badge-red">Server raiding</span><span class="hb-badge hb-badge-red">Ban evasion</span><span class="hb-badge hb-badge-red">Malware distribution</span><span class="hb-badge hb-badge-red">CSAM</span><span class="hb-badge hb-badge-red">Credible threats</span></div><div style="margin-top:8px">It is not for minor disagreements, single rule breaks, or personal dislike. When in doubt, do not blacklist — escalate instead.</div></div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What is the full staff hierarchy?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      From highest to lowest authority:
+      <div class="hierarchy">
+        <div class="hier-row"><div class="hier-rank">👑</div><div class="hier-info"><div class="hier-name">Founder</div><div class="hier-desc">Absolute authority. Final say on all decisions.</div></div><span class="hier-level">Tier 1</span></div>
+        <div class="hier-row"><div class="hier-rank">🌟</div><div class="hier-info"><div class="hier-name">Co-Founder</div><div class="hier-desc">Shares leadership duties with the Founder.</div></div><span class="hier-level">Tier 1</span></div>
+        <div class="hier-row"><div class="hier-rank">⭐</div><div class="hier-info"><div class="hier-name">Head Admin</div><div class="hier-desc">Oversees all staff ops and escalated cases.</div></div><span class="hier-level">Tier 2</span></div>
+        <div class="hier-row"><div class="hier-rank">🔵</div><div class="hier-info"><div class="hier-name">Admin</div><div class="hier-desc">Full mod access, blacklist authority, staff management.</div></div><span class="hier-level">Tier 2</span></div>
+        <div class="hier-row"><div class="hier-rank">🛡️</div><div class="hier-info"><div class="hier-name">Senior Moderator</div><div class="hier-desc">Handles complex cases and mentors lower staff.</div></div><span class="hier-level">Tier 3</span></div>
+        <div class="hier-row"><div class="hier-rank">🟢</div><div class="hier-info"><div class="hier-name">Moderator</div><div class="hier-desc">Core mod team. Full permissions post-trial.</div></div><span class="hier-level">Tier 3</span></div>
+        <div class="hier-row"><div class="hier-rank">🔹</div><div class="hier-info"><div class="hier-name">Trial Moderator</div><div class="hier-desc">New staff — limited permissions, under observation.</div></div><span class="hier-level">Tier 4</span></div>
+      </div>
+      <div class="callout note"><span class="callout-icon">📌</span><span>Always defer to those above you. Never override a decision by a higher rank without their explicit approval.</span></div>
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What information is required when filing a blacklist?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">The <strong>/blacklist</strong> command requires: the server name or ID, a profile or evidence link, the reason, and the punishment type. The notes field is optional but strongly encouraged — include alt account names, relevant context, or any detail future staff might need to understand the case.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Can I assign roles to members?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Only roles you have explicit permission to assign. Never hand out roles as favours — every assignment needs a clear documented reason. When uncertain, ask an Admin before touching roles.
+      <div class="callout warn"><span class="callout-icon">⚠️</span><span>Staff roles are never to be assigned unless directly instructed by a Founder or Head Admin.</span></div>
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Can a blacklist be reversed or appealed?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Yes, but only by a <strong>Founder or Co-Founder</strong>. If a blacklisted party contacts the server and you believe the case deserves review, forward it to leadership with the original evidence and your assessment. Never reverse or soften a blacklist under your own authority.<div class="hb-warn">Reversing a blacklist without leadership approval is grounds for immediate demotion.</div></div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Can I request a promotion?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Promotions are earned through performance, consistency, and trust — not requests. Repeatedly asking for a promotion reflects poorly and is unlikely to accelerate one. Show up, do your job well, stay professional, and leadership will take notice. Promotions are reviewed monthly.
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">How should punishment severity be decided?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Consider three factors: <strong>severity</strong> of the violation, <strong>intent</strong> behind it, and <strong>history</strong> of the member. A first-time mistake from a long-standing member is treated differently from a pattern of behaviour. Document your reasoning in the mod log so other staff understand your decision if they review it later.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What happens if I misuse my permissions?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Permission misuse is taken very seriously. Outcomes range from a formal warning to immediate demotion or full removal, depending on severity. All moderation actions are logged and periodically reviewed. There is no such thing as an action that goes unnoticed.
+      <div class="callout warn"><span class="callout-icon">⚠️</span><span>Banning or muting members for personal reasons rather than genuine rule violations is an immediate demotion offence with no exceptions.</span></div>
+    </div></div>
+  </div>
 </div>
 
-<!-- SECTION 5 -->
-<div class="hb-section">
-  <div class="hb-section-header"><div class="hb-section-num">5</div><div class="hb-section-title">Ticket system</div></div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">How does the ticket system work?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Members open a ticket by clicking a button in the ticket panel channel. The bot creates a private channel visible only to them and Frostline Staff. Inside the ticket, staff can <strong>claim</strong> it (marking themselves as the handler) or <strong>close</strong> it (which deletes the channel after 5 seconds). There are two categories: <strong>General Support</strong> and <strong>Internal Affairs</strong>.</div></div></div>
+<!-- ═══════════ SECTION 3 ═══════════ -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">Moderation & Behaviour</div>
+    <span class="section-icon">🛡️</span>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">How quickly should I respond to an open ticket?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Aim to claim and respond to open tickets within <strong>24 hours</strong>. If you see an unclaimed ticket and are available, claim it — do not assume someone else will. Members waiting on support reflects on the whole team. If no one is available, leave a brief message letting the member know the team has seen their ticket and will respond soon.<div class="hb-tip">Claiming a ticket does not mean you have to resolve it immediately — it just tells the member someone is on it.</div></div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What is the standard moderation escalation order?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      For most situations, work through these steps in order:
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Verbal warning</strong> in the relevant channel — public and visible.</div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Official bot warning</strong> — logged, documented, DM sent.</div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Timeout / mute</strong> — duration proportional to severity and history.</div></div>
+        <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Kick</strong> — removes them temporarily. Logged with reason.</div></div>
+        <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Temporary ban</strong> — set a clear duration and reason.</div></div>
+        <div class="step"><div class="step-num">6</div><div class="step-text"><strong>Permanent ban</strong> — for repeated or severe offences.</div></div>
+      </div>
+      <div class="callout warn"><span class="callout-icon">⚠️</span><span><strong>Skip directly to ban</strong> for: doxxing, CSAM, targeted harassment, hate speech, active raiding, or malware links. These require no escalation.</span></div>
+      <div class="callout tip"><span class="callout-icon">💡</span><span>When uncertain, go one step lower than your instinct. It's always easier to escalate than to undo.</span></div>
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What if a ticket contains a serious allegation?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Claim it immediately to stop others from piling in, then ping a Head Admin or above in the staff channel. Do not attempt to handle serious allegations — abuse reports, staff misconduct claims, legal threats — on your own. Document everything and let leadership take over.<div class="hb-warn">Never dismiss or close a serious allegation ticket without leadership sign-off.</div></div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Do I always need to give a reason for moderation actions?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Yes — without exception. Every action must include a written reason in the bot log and, where possible, a DM to the member explaining what happened. "No reason" is never acceptable. Clear reasons protect you from disputes, protect the team from accusations of bias, and protect the member's right to understand what took place.
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Can members open multiple tickets?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">No. The bot enforces a one-open-ticket limit per member. If a member tries to open a second ticket while one is still open, the bot will block them and direct them to their existing ticket. This prevents abuse and keeps the support queue manageable.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Can I moderate someone I have a personal conflict with?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      No. If you have a personal history, grievance, or significant friendship with a member, recuse yourself immediately and ask another staff member to handle the situation. Biased moderation — in either direction — is harmful to community trust.
+      <div class="callout warn"><span class="callout-icon">⚠️</span><span>Using staff powers to settle personal scores is an immediate demotion offence with no exceptions.</span></div>
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What counts as ticket abuse?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Opening tickets to spam, harass staff, waste time with non-issues, or repeatedly open tickets after being helped is considered abuse. Warn the member on first offence. On repeated offences, restrict their ability to use the ticket system and flag it to an Admin.<div class="hb-badge-row"><span class="hb-badge hb-badge-amber">1st offence: warning</span><span class="hb-badge hb-badge-red">Repeat: ticket restriction</span></div></div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What do I do if a member appears to be in crisis?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Take it seriously, every time. Respond calmly, with compassion, and without minimising what they've shared. <strong>Immediately</strong> notify a Senior Moderator or Head Admin. Provide crisis resources (e.g. Samaritans 116 123 / Crisis Text Line). Do not try to handle a mental health crisis alone — you are not a professional and you are not expected to be. Your job is to respond with care and escalate quickly.
+      <div class="callout tip"><span class="callout-icon">💙</span><span>Your own wellbeing matters too. If handling a difficult case affects you, speak to a Head Admin.</span></div>
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Can staff argue with each other publicly in the server?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Absolutely not. Any disagreements between staff must remain in private staff channels or DMs. The team's united front is non-negotiable. Members who witness staff conflict lose confidence in the entire team, and the reputational damage lingers long after the argument ends.
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What counts as a rule violation worthy of action?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Use your judgement guided by the server rules. Common actionable violations include: harassment, hate speech or slurs, unsolicited NSFW content, spamming, doxxing, impersonation, threats, sharing malware or scam links, ban evasion, and deliberate server disruption. When unsure, consult a senior staff member before acting.
+      <div class="callout success"><span class="callout-icon">✅</span><span><strong>The test:</strong> Would a reasonable person reading the conversation agree that action was warranted? If yes — act. If genuinely unsure — ask first.</span></div>
+    </div></div>
+  </div>
 </div>
 
-<!-- SECTION 6 -->
-<div class="hb-section">
-  <div class="hb-section-header"><div class="hb-section-num">6</div><div class="hb-section-title">Communication standards</div></div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">How should I communicate when moderating?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Stay calm, professional, and concise at all times. Avoid sarcasm, slang, condescension, or emotional language in official moderation messages. You represent the server and every word you write reflects on the entire team. Write as if leadership will read every message — because sometimes they will.</div></div></div>
+<!-- ═══════════ SECTION 4 ═══════════ -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title">Blacklist & Punishments</div>
+    <span class="section-icon">🚫</span>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Can I share anything from staff channels with members?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">No. Staff channels are strictly confidential. Discussions about members, active cases, internal decisions, and server plans are never to be shared outside the team. This includes screenshots shared in personal DMs with friends who happen to be members.<div class="hb-warn">Leaking staff information — in any form — is grounds for immediate removal from the team.</div></div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Who can use the /blacklist command?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Only staff with an <strong>Administrator-level role</strong> — enforced automatically by the bot. If you believe a blacklist is warranted but lack the permission, compile your evidence clearly and escalate to an Admin or above.
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Can I DM members about moderation issues?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Yes, and you often should — especially for warnings or bans so the member understands what happened. Keep all DMs professional. Never use DMs to argue, threaten, or continue a dispute. If a member becomes hostile in DMs, disengage immediately and report the conversation to a senior staff member.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What behaviours warrant a blacklist?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Blacklisting is reserved for serious offences only — not minor disagreements, first-time mistakes, or personal dislike.
+      <div class="badges">
+        <span class="badge badge-red">Doxxing</span>
+        <span class="badge badge-red">Harassment campaigns</span>
+        <span class="badge badge-red">Server raiding</span>
+        <span class="badge badge-red">Ban evasion</span>
+        <span class="badge badge-red">Malware / scam links</span>
+        <span class="badge badge-red">CSAM</span>
+        <span class="badge badge-red">Credible threats</span>
+        <span class="badge badge-red">Serious impersonation</span>
+      </div>
+      <div class="callout note"><span class="callout-icon">📌</span><span>When in doubt, do not blacklist — escalate first and let a senior decision-maker review the case.</span></div>
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">How do I handle a member who is verbally abusive toward me?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Do not engage emotionally. Issue a warning for the abusive language, document the interaction, and if it continues, escalate to a timeout or pass the situation to another staff member. You are never required to absorb verbal abuse as part of this role. Your wellbeing matters too.<div class="hb-tip">Stepping back from a heated situation is not weakness — it is professionalism.</div></div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What information is required when filing a blacklist?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      The <code>/blacklist</code> command requires: <strong>server name or ID</strong>, a <strong>profile or evidence link</strong>, the <strong>reason</strong>, and the <strong>punishment type</strong>. The notes field is optional but strongly encouraged — include alt names, context, and anything future staff might need to understand the case months later.
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What tone should announcements be written in?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Announcements should be warm, clear, and on-brand. Avoid overly formal or robotic language — we are a community, not a corporation. That said, keep it professional enough that new members take us seriously. All announcements should be approved by an Admin or above before posting unless they are routine server updates.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Can a blacklist be reversed or appealed?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Yes — but only by a <strong>Founder or Co-Founder</strong>. If a blacklisted party contacts the server and you think the case warrants review, forward it to leadership with the original evidence and your honest assessment. Never reverse or soften a blacklist under your own authority.
+      <div class="callout warn"><span class="callout-icon">⚠️</span><span>Reversing a blacklist without leadership approval is grounds for immediate demotion.</span></div>
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">How should punishment severity be decided?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Consider three factors: the <strong>severity</strong> of the violation, the <strong>intent</strong> behind it, and the member's <strong>history</strong>. A genuine first-time mistake from a long-standing member is treated differently from a pattern of behaviour. Document your reasoning in the mod log — other staff may review your decision later and your reasoning needs to hold up.
+    </div></div>
+  </div>
 </div>
 
-<!-- SECTION 7 -->
-<div class="hb-section">
-  <div class="hb-section-header"><div class="hb-section-num">7</div><div class="hb-section-title">Events & announcements</div></div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Can any staff member plan and run events?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Yes, but all events must be approved by a Senior Moderator or above before being announced. Bring your idea to the staff channel with a brief outline — what, when, where, and how long. Leadership will confirm or give feedback within 48 hours. Running an unapproved event reflects poorly on the server if something goes wrong.</div></div></div>
+<!-- ═══════════ SECTION 5 ═══════════ -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <div class="section-title">Ticket System</div>
+    <span class="section-icon">🎫</span>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Who is responsible for the server during a live event?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">The event organiser is responsible for moderation during their event unless they arrange dedicated support from another staff member beforehand. Events can attract new or unfamiliar members — stay vigilant, keep the chat on-topic, and do not let the excitement of the event distract from your moderation duties.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">How does the ticket system work?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Members open a ticket via a button in the ticket panel channel. The bot creates a private channel visible only to them and Frostline Staff. Inside, any staff member can <strong>claim</strong> it (marking themselves as handler) or <strong>close</strong> it (which triggers a 5-second countdown before deletion). Two categories exist: <strong>General Support</strong> and <strong>Internal Affairs</strong>.
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What should I do if an event goes wrong?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Stay calm. Handle immediate moderation issues first — remove disruptive members, lock channels if necessary. Once the situation is stable, write a brief incident report in the staff channel detailing what happened, what actions were taken, and any follow-up needed. This helps leadership review the event and improve future planning.<div class="hb-tip">A short debrief after every event — good or bad — helps the whole team grow.</div></div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">How quickly must I respond to an open ticket?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Aim to claim and respond within <strong>24 hours</strong>. If you see an unclaimed ticket and are available, claim it — don't assume someone else will handle it. If no one is available, leave a brief holding message so the member knows the team has seen it.
+      <div class="callout tip"><span class="callout-icon">💡</span><span>Claiming a ticket signals to the member that someone is on it — it doesn't obligate you to resolve it in that moment.</span></div>
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Can staff post announcements without approval?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Only for routine, low-stakes updates such as a channel pinned message or a reminder about existing rules. Anything involving policy changes, community milestones, server updates, or sensitive topics must be approved by an Admin or above before posting.<div class="hb-warn">Posting unapproved announcements that misrepresent leadership's position is a serious offence.</div></div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What if a ticket contains a serious allegation?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Claim it immediately to prevent others from piling in, then ping a <strong>Head Admin or above</strong> in the staff channel. Do not handle serious allegations — abuse reports, staff misconduct claims, legal threats — on your own. Document everything and hand it to leadership.
+      <div class="callout warn"><span class="callout-icon">⚠️</span><span>Never dismiss or close a serious allegation ticket without explicit leadership sign-off.</span></div>
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Can members open multiple tickets at once?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      No. The bot enforces a one-open-ticket limit per member. If they try to open a second while one is active, the bot will block them and redirect them to their existing ticket. This prevents abuse and keeps the queue manageable.
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What counts as ticket abuse and how is it handled?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Opening tickets to spam, harass staff, waste time, or repeatedly reopen after resolution is considered abuse.
+      <div class="badges" style="margin-top:8px">
+        <span class="badge badge-amber">1st offence → Warning</span>
+        <span class="badge badge-red">Repeat → Ticket restriction</span>
+        <span class="badge badge-red">Severe → Timeout + Admin review</span>
+      </div>
+    </div></div>
+  </div>
 </div>
 
-<!-- SECTION 8 -->
-<div class="hb-section">
-  <div class="hb-section-header"><div class="hb-section-num">8</div><div class="hb-section-title">Bot commands</div></div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What commands are available to staff?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">The following slash commands are available:<div class="hb-badge-row"><span class="hb-badge hb-badge-blue">/blacklist</span><span class="hb-badge hb-badge-blue">/chainofcommand</span><span class="hb-badge hb-badge-blue">/settickets</span><span class="hb-badge hb-badge-blue">/boostmessage</span></div><div style="margin-top:8px"><strong>/blacklist</strong> — Admin only. Logs a server blacklist with evidence and punishment.<br><strong>/chainofcommand</strong> — All staff. Displays the live server role hierarchy.<br><strong>/settickets</strong> — Admin only. Posts the ticket panel in the current channel.<br><strong>/boostmessage</strong> — Admin only. Posts the community boost appeal embed.</div></div></div></div>
+<!-- ═══════════ SECTION 6 ═══════════ -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <div class="section-title">Communication Standards</div>
+    <span class="section-icon">💬</span>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What do I do if a bot command is not working?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">First check that the bot is online and present in the server. If the bot is online but a command is not appearing, it may need to be re-synced by restarting the bot. If commands appear but throw errors, screenshot the error and report it in the staff channel tagging a Head Admin. Do not attempt to fix the bot yourself unless you are authorised to do so.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">How should I communicate during moderation?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Stay calm, clear, and professional at all times. Avoid sarcasm, condescension, slang, or emotional language in official moderation messages. Write as if leadership — and the member being moderated — will read every word. Often, both will.
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Can trial moderators use all bot commands?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">No. Admin-only commands — <strong>/blacklist</strong>, <strong>/settickets</strong>, and <strong>/boostmessage</strong> — are restricted to roles with Administrator permission. Trial moderators can use <strong>/chainofcommand</strong> and interact with the ticket system. Additional access is granted after trial confirmation.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Can I share anything from staff channels with members?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Absolutely not. Staff channels are strictly confidential — discussions about members, active cases, internal decisions, and server plans must never leave the team. This includes screenshots shared in personal DMs, even with friends who happen to be members.
+      <div class="callout warn"><span class="callout-icon">⚠️</span><span>Leaking staff information in any form — even partial context — is grounds for immediate removal from the team.</span></div>
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Can I DM members about moderation issues?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Yes, and you often should — especially when issuing warnings or bans so the member understands what happened. Keep all DMs professional. If a member becomes hostile in DMs, disengage immediately and report the conversation to a senior staff member. You are never required to absorb abuse.
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">How do I handle a verbally abusive member?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Don't engage emotionally. Issue a warning for the abusive language, document the exchange, and if it continues, escalate to a timeout or pass the situation to another staff member. Your wellbeing matters. Stepping back from a heated situation is not weakness — it's professionalism.
+      <div class="callout tip"><span class="callout-icon">💡</span><span>Calm, measured responses often de-escalate situations faster than forceful ones. The goal is resolution, not winning.</span></div>
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What tone should official announcements use?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Warm, clear, and on-brand. We are a community, not a corporation — avoid robotic or overly formal language. That said, keep it professional enough that new members take us seriously. All announcements must be approved by an Admin or above before posting, unless they are routine low-stakes updates.
+    </div></div>
+  </div>
 </div>
 
-<!-- SECTION 9 -->
-<div class="hb-section">
-  <div class="hb-section-header"><div class="hb-section-num">9</div><div class="hb-section-title">Conflict resolution</div></div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What do I do if I disagree with another staff member's decision?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Bring it up privately, not publicly. Message the staff member directly and calmly explain your concern. If you cannot resolve it between yourselves, escalate to a Senior Moderator or Head Admin to mediate. Never contradict or overrule a colleague in front of members — this undermines both of you and the team as a whole.</div></div></div>
+<!-- ═══════════ SECTION 7 ═══════════ -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <div class="section-title">Events & Announcements</div>
+    <span class="section-icon">🎉</span>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What if I have a complaint about a fellow staff member?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Open an Internal Affairs ticket or bring it directly to a Head Admin or Founder in a private message. Include as much detail and evidence as possible. All staff complaints are treated confidentially and investigated fairly. Retaliation against someone who raises a complaint in good faith is not tolerated.<div class="hb-tip">If your complaint is about a Head Admin, go directly to the Founder or Co-Founder.</div></div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Can any staff member plan and run events?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Yes — but all events need approval from a <strong>Senior Moderator or above</strong> before they're announced. Bring your proposal to the staff channel with a clear outline: what, when, where, how long, and any resources needed. Leadership will respond within 48 hours.
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">How are staff disciplinary matters handled?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Staff disciplinary matters follow a fair process: the accused is informed of the complaint, given a chance to respond, and a decision is made by leadership based on evidence. Minor issues result in a formal warning. Serious or repeated issues result in demotion or removal. All decisions are final once made by the Founder.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Who is responsible for moderation during a live event?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      The event organiser holds primary responsibility for moderation during their event — unless they arrange dedicated support beforehand. Events attract unfamiliar members and elevated energy. Stay vigilant, keep chat on-topic, and don't let the excitement of the event distract you from your duties.
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What if a member disputes a moderation action taken against them?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Direct them to open a ticket or DM a Senior Moderator. Do not argue with the member yourself about the decision, even if you were the one who made it. A second set of eyes reviewing a decision is healthy and keeps the team accountable. If your action was correct and well-documented, it will hold up to review.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What should I do if an event goes wrong?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Stay calm. Handle immediate moderation issues first — remove disruptive members, lock channels if necessary. Once stable, write a brief incident report in the staff channel detailing what happened, actions taken, and any follow-up required.
+      <div class="callout tip"><span class="callout-icon">💡</span><span>A short debrief after every event — good or bad — helps the whole team improve future planning.</span></div>
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Can staff post announcements without approval?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Only for routine, low-stakes updates such as a channel pin or reminder about existing rules. Policy changes, community milestones, server updates, or sensitive topics all require Admin approval before posting.
+      <div class="callout warn"><span class="callout-icon">⚠️</span><span>Posting unapproved announcements that misrepresent leadership's position is a serious offence.</span></div>
+    </div></div>
+  </div>
 </div>
 
-<!-- SECTION 10 -->
-<div class="hb-section">
-  <div class="hb-section-header"><div class="hb-section-num">10</div><div class="hb-section-title">Activity & resignation</div></div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">How active do I need to be?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Staff are expected to be meaningfully active at least <strong>a few times per week</strong>. This means checking the server, responding to staff pings, handling tickets, and contributing to moderation. Going quiet for extended periods without notice puts strain on the rest of the team and will be noted during monthly reviews.<div class="hb-tip">If life gets busy, a quick message in the staff channel goes further than you think.</div></div></div></div>
+<!-- ═══════════ SECTION 8 ═══════════ -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div class="section-title">Bot Commands</div>
+    <span class="section-icon">🤖</span>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What if I need a leave of absence?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Post a leave of absence notice in the staff channel with your expected return date. We are understanding — real life always comes first and leaves are granted freely. What is never acceptable is disappearing without a word. Unexplained absences lasting more than two weeks may result in removal from the staff team.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What slash commands are available to staff?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      <div class="cmd-table">
+        <div class="cmd-row header">
+          <div class="cmd-cell">Command</div>
+          <div class="cmd-cell">Description</div>
+          <div class="cmd-cell">Access</div>
+        </div>
+        <div class="cmd-row">
+          <div class="cmd-cell cmd-name">/blacklist</div>
+          <div class="cmd-cell">Log a server blacklist with evidence and punishment type.</div>
+          <div class="cmd-cell"><span class="badge badge-red">Admin+</span></div>
+        </div>
+        <div class="cmd-row">
+          <div class="cmd-cell cmd-name">/chainofcommand</div>
+          <div class="cmd-cell">Display the live server role hierarchy.</div>
+          <div class="cmd-cell"><span class="badge badge-green">All Staff</span></div>
+        </div>
+        <div class="cmd-row">
+          <div class="cmd-cell cmd-name">/settickets</div>
+          <div class="cmd-cell">Post the ticket panel embed in the current channel.</div>
+          <div class="cmd-cell"><span class="badge badge-red">Admin+</span></div>
+        </div>
+        <div class="cmd-row">
+          <div class="cmd-cell cmd-name">/boostmessage</div>
+          <div class="cmd-cell">Post the community boost appeal embed.</div>
+          <div class="cmd-cell"><span class="badge badge-red">Admin+</span></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">How do I resign from the team?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Message a Head Admin or above privately. There is no shame in stepping down — we appreciate every person who gives their time to this community. Leave on good terms, hand over any relevant notes or ongoing cases, and you are welcome to stay in the server as a regular member. The door is open if you ever want to return.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What prefix commands does the moderation cog provide?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      All commands use the configured prefix (default <code>!</code>).
+      <div class="cmd-table" style="margin-top:8px">
+        <div class="cmd-row header">
+          <div class="cmd-cell">Command</div>
+          <div class="cmd-cell">Usage</div>
+          <div class="cmd-cell">Access</div>
+        </div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!ban</div><div class="cmd-cell">Ban a member with a reason.</div><div class="cmd-cell"><span class="badge badge-red">Ban Perm</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!kick</div><div class="cmd-cell">Kick a member from the server.</div><div class="cmd-cell"><span class="badge badge-amber">Kick Perm</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!mute</div><div class="cmd-cell">Timeout a member (e.g. !mute @user 10m).</div><div class="cmd-cell"><span class="badge badge-amber">Mod Perm</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!warn</div><div class="cmd-cell">Issue a logged warning via bot.</div><div class="cmd-cell"><span class="badge badge-blue">Trial+</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!purge</div><div class="cmd-cell">Delete messages in bulk (1–500).</div><div class="cmd-cell"><span class="badge badge-amber">Manage Msgs</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!lock / !unlock</div><div class="cmd-cell">Lock or unlock a channel.</div><div class="cmd-cell"><span class="badge badge-amber">Manage Chans</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!lockdown</div><div class="cmd-cell">Lock all channels at once.</div><div class="cmd-cell"><span class="badge badge-red">Admin+</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!slowmode</div><div class="cmd-cell">Set channel slowmode (0–21600s).</div><div class="cmd-cell"><span class="badge badge-amber">Manage Chans</span></div></div>
+      </div>
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What can get me removed from the team?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Removal can result from:<div class="hb-badge-row"><span class="hb-badge hb-badge-red">Permission abuse</span><span class="hb-badge hb-badge-red">Info leaking</span><span class="hb-badge hb-badge-red">Biased moderation</span><span class="hb-badge hb-badge-red">Sustained inactivity</span><span class="hb-badge hb-badge-red">Conduct unbecoming</span><span class="hb-badge hb-badge-red">Community trust loss</span></div><div style="margin-top:8px">Removal decisions are made by Admins and above and are not always preceded by a warning. Being removed does not automatically mean a ban — but repeated misconduct may lead to one.</div></div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What are the banned words / content protection commands?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      The <strong>Protection</strong> cog handles word filtering, anti-link, anti-ping, and more. All commands require <code>Manage Server</code> permission.
+      <div class="cmd-table" style="margin-top:8px">
+        <div class="cmd-row header">
+          <div class="cmd-cell">Command</div>
+          <div class="cmd-cell">Description</div>
+          <div class="cmd-cell">Access</div>
+        </div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!bannedwords</div><div class="cmd-cell">Show current banned words config.</div><div class="cmd-cell"><span class="badge badge-amber">Manage Server</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!bannedwords add</div><div class="cmd-cell">Add one or more words (comma-separated).</div><div class="cmd-cell"><span class="badge badge-amber">Manage Server</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!bannedwords remove</div><div class="cmd-cell">Remove words from the filter.</div><div class="cmd-cell"><span class="badge badge-amber">Manage Server</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!bannedwords on/off</div><div class="cmd-cell">Enable or disable the filter.</div><div class="cmd-cell"><span class="badge badge-amber">Manage Server</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!bannedwords action</div><div class="cmd-cell">Set action: delete, warn, mute, kick, ban.</div><div class="cmd-cell"><span class="badge badge-amber">Manage Server</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!bannedwords clear</div><div class="cmd-cell">Clear all banned words (Admin only).</div><div class="cmd-cell"><span class="badge badge-red">Admin+</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!bannedwords list</div><div class="cmd-cell">List all current banned words.</div><div class="cmd-cell"><span class="badge badge-amber">Manage Server</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!bannedwords wlrole</div><div class="cmd-cell">Whitelist a role from the filter.</div><div class="cmd-cell"><span class="badge badge-amber">Manage Server</span></div></div>
+        <div class="cmd-row"><div class="cmd-cell cmd-name">!bannedwords wlchannel</div><div class="cmd-cell">Whitelist a channel from the filter.</div><div class="cmd-cell"><span class="badge badge-amber">Manage Server</span></div></div>
+      </div>
+      <div class="callout tip"><span class="callout-icon">💡</span><span>The filter catches <strong>whole-word matches</strong> and is case-insensitive. Add words in bulk using commas: <code>!bannedwords add word1, word2, word3</code></span></div>
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What do I do if a bot command is not working?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      First, confirm the bot is online and in the server. If it's online but a slash command isn't showing, it may need to be re-synced — notify a Head Admin who can restart the bot. If commands appear but throw errors, screenshot the full error message and report it in the staff channel tagging a Head Admin. Do not attempt to fix the bot yourself unless you are specifically authorised to do so.
+    </div></div>
+  </div>
 </div>
 
-<!-- SECTION 11 -->
-<div class="hb-section">
-  <div class="hb-section-header"><div class="hb-section-num">11</div><div class="hb-section-title">Social media & branding</div></div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Can I represent Frostline Nation on social media?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Only if you have been explicitly authorised to do so by the Founder or Co-Founder. Unofficial accounts or posts claiming to represent Frostline Nation can cause serious reputational damage. If you want to help with social media or content creation, bring the idea to leadership — we welcome the enthusiasm.<div class="hb-warn">Creating unofficial Frostline Nation social media accounts without authorisation will result in removal from staff.</div></div></div></div>
+<!-- ═══════════ SECTION 9 ═══════════ -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <div class="section-num">9</div>
+    <div class="section-title">Conflict Resolution</div>
+    <span class="section-icon">⚖️</span>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Can I share server invite links publicly?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Yes — sharing the server's official invite link to grow the community is encouraged. However, only use the official invite link provided by leadership. Do not create personal invite links that bypass any join requirements or verification set up by Admins.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What do I do if I disagree with another staff member's decision?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Raise it privately — message the staff member directly and calmly explain your concern. If you can't resolve it between yourselves, escalate to a Senior Moderator or Head Admin to mediate. Never contradict or overrule a colleague in front of members — this undermines both of you and erodes community confidence in the team.
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What if I see someone impersonating Frostline Nation online?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Screenshot and document it immediately, then report it to the Founder or Co-Founder with the link and screenshots. Do not engage with the impersonator yourself. Impersonation can mislead members and damage the server's reputation — leadership will decide how to respond.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">How do I raise a complaint about a fellow staff member?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Open an Internal Affairs ticket or DM a Head Admin or Founder directly. Include as much detail and evidence as possible. All staff complaints are treated confidentially and investigated fairly. Retaliation against someone who raises a good-faith complaint is not tolerated.
+      <div class="callout tip"><span class="callout-icon">💡</span><span>If your complaint is about a Head Admin, go directly to the Founder or Co-Founder — not other Admins.</span></div>
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">How are staff disciplinary matters handled?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Staff disciplinary matters follow a fair process: the subject of the complaint is informed, given a chance to respond, and a decision is made by leadership based on evidence. Minor issues → formal warning. Serious or repeated issues → demotion or full removal. Decisions by the Founder are final.
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What if a member disputes a moderation action against them?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Direct them to open a ticket or DM a Senior Moderator. Do not argue with the member yourself, even if you were the one who made the call. A second set of eyes reviewing a decision is healthy and keeps the team accountable. If your action was correct and well-documented, it will hold up to review.
+    </div></div>
+  </div>
 </div>
 
-<!-- SECTION 12 -->
-<div class="hb-section">
-  <div class="hb-section-header"><div class="hb-section-num">12</div><div class="hb-section-title">Zero tolerance policies</div></div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What are the zero tolerance policies for staff?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">The following are zero tolerance — immediate removal from staff, no warnings given:<div class="hb-badge-row"><span class="hb-badge hb-badge-red">Any form of CSAM</span><span class="hb-badge hb-badge-red">Doxxing any member</span><span class="hb-badge hb-badge-red">Racism or hate speech</span><span class="hb-badge hb-badge-red">Sexual harassment</span><span class="hb-badge hb-badge-red">Sharing member data</span><span class="hb-badge hb-badge-red">Threatening members</span></div><div class="hb-warn" style="margin-top:10px">These policies apply to staff inside AND outside of the server. Conduct in other communities that violates these standards may result in removal from Frostline Nation staff.</div></div></div></div>
+<!-- ═══════════ SECTION 10 ═══════════ -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div class="section-title">Activity & Resignation</div>
+    <span class="section-icon">📅</span>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">What if I witness another staff member violating a zero tolerance policy?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Screenshot and document everything immediately, then report it directly to the Founder — not to other staff members, not in a group channel. These reports go straight to the top. Do not confront the staff member yourself and do not warn them that a report has been made. Your report will be treated confidentially.</div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">How active am I expected to be?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Staff are expected to be <strong>meaningfully active at least a few times per week</strong> — checking the server, responding to staff pings, handling tickets, and contributing to moderation. Going quiet for extended periods without notice puts strain on the rest of the team and will be flagged in monthly reviews.
+      <div class="callout tip"><span class="callout-icon">💡</span><span>A quick message in the staff channel when you're going to be less available goes further than you might think.</span></div>
+    </div></div>
+  </div>
 
-  <div class="hb-qa"><div class="hb-q"><span class="hb-q-badge">Q</span><span class="hb-q-text">Does staff immunity exist in Frostline Nation?</span><span class="hb-q-arrow">▾</span></div><div class="hb-a"><div class="hb-a-text">Absolutely not. Staff are held to a <strong>higher standard</strong> than regular members, not a lower one. A staff member who breaks the rules faces the same consequences as any member — and in most cases stricter ones, because they knew better. The trust the community places in this team is not something we take lightly.<div class="hb-success">The best staff teams are ones where every member holds themselves accountable — not just each other.</div></div></div></div>
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What if I need a leave of absence?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Post an LOA notice in the staff channel with your expected return date. Real life always comes first and leaves are granted freely. What is never acceptable is disappearing without a word. Unexplained absences lasting more than <strong>two weeks</strong> may result in removal from the team.
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">How do I resign from the team?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Message a Head Admin or above privately. There is no shame in stepping down — we appreciate every person who gives their time to this community. Leave on good terms, hand over any relevant notes or ongoing cases, and you are welcome to remain in the server as a regular member. The door is open if you ever want to return.
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What can result in my removal from the team?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Removal may result from:
+      <div class="badges" style="margin-top:8px">
+        <span class="badge badge-red">Permission abuse</span>
+        <span class="badge badge-red">Information leaking</span>
+        <span class="badge badge-red">Biased moderation</span>
+        <span class="badge badge-red">Sustained inactivity</span>
+        <span class="badge badge-red">Conduct unbecoming</span>
+        <span class="badge badge-red">Loss of community trust</span>
+        <span class="badge badge-red">Harassment of members</span>
+      </div>
+      <div class="callout note"><span class="callout-icon">📌</span><span>Removal is not always preceded by a warning. Being removed does not automatically mean a server ban — but repeated misconduct after removal may lead to one.</span></div>
+    </div></div>
+  </div>
 </div>
 
-<div class="hb-footer">❄ Frostline Nation Staff Handbook · Version 2.0 · April 2026 · Confidential · For staff use only</div>
+
+<!-- ═══════════ SECTION 11 ═══════════ -->
+<div class="section" id="s11">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div class="section-title">Social Media & Branding</div>
+    <span class="section-icon">📣</span>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Can I represent Frostline Nation on social media?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Only if you have been explicitly authorised by the Founder or Co-Founder. Unofficial accounts or posts claiming to speak for Frostline Nation can cause serious reputational damage. If you want to contribute to social media or content creation, bring the idea to leadership — the enthusiasm is welcome.
+      <div class="callout warn"><span class="callout-icon">⚠️</span><span>Creating unofficial Frostline Nation social accounts without authorisation will result in removal from staff.</span></div>
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Can I share server invite links publicly?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Yes — sharing the official invite link to grow the community is actively encouraged. Only ever use the official link provided by leadership. Do not create personal invite links that bypass any verification or join requirements set up by Admins.
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What if I find someone impersonating Frostline Nation online?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Screenshot and document it immediately, then report to the Founder or Co-Founder with the link and evidence. Do not engage with the impersonator yourself. Impersonation misleads members and damages the server's reputation — leadership will decide how to respond.
+    </div></div>
+  </div>
 </div>
+
+
+<!-- ═══════════ SECTION 12 ═══════════ -->
+<div class="section" id="s12">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <div class="section-title">Zero Tolerance Policies</div>
+    <span class="section-icon">🔴</span>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What are the zero tolerance policies for staff?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      The following result in <strong>immediate removal from staff — no warnings given</strong>:
+      <div class="badges" style="margin-top:8px">
+        <span class="badge badge-red">CSAM in any form</span>
+        <span class="badge badge-red">Doxxing any member</span>
+        <span class="badge badge-red">Racism / hate speech</span>
+        <span class="badge badge-red">Sexual harassment</span>
+        <span class="badge badge-red">Sharing member data</span>
+        <span class="badge badge-red">Credible threats</span>
+        <span class="badge badge-red">Malware distribution</span>
+        <span class="badge badge-red">Abuse of staff powers</span>
+      </div>
+      <div class="callout warn"><span class="callout-icon">🔴</span><span>These policies apply <strong>inside and outside</strong> the server. Conduct in other communities that violates these standards may result in removal from Frostline Nation staff entirely.</span></div>
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What if I witness a fellow staff member violating a zero tolerance policy?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      Screenshot and document everything immediately, then report directly to the <strong>Founder</strong> — not other staff members, not a group channel. These reports go straight to the top. Do not confront the staff member yourself and do not warn them that a report has been made. Your report will be treated with full confidentiality.
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">Does staff immunity exist in Frostline Nation?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      No. Staff are held to a <strong>higher standard</strong> than regular members — not a lower one. A staff member who breaks the rules faces the same consequences as any member, and often stricter ones, because they knew better and had greater responsibility. The trust the community places in this team is not taken lightly.
+      <div class="callout success"><span class="callout-icon">✅</span><span>The strongest teams are ones where every member holds themselves accountable — not just each other. Be that standard.</span></div>
+    </div></div>
+  </div>
+
+  <div class="qa">
+    <div class="q"><span class="q-badge">Q</span><span class="q-text">What is the process if I am accused of something?</span><span class="q-chevron">▾</span></div>
+    <div class="a"><div class="a-text">
+      You will be notified of the complaint and given a full opportunity to present your account. Decisions are made based on evidence, not accusations alone. If you are found to have violated policy, the outcome is proportional — formal warning for minor issues, demotion or removal for serious ones. All decisions by the Founder are final. Act with integrity and you will have nothing to fear from this process.
+    </div></div>
+  </div>
+</div>
+
+
+<!-- ░░ FOOTER ░░ -->
+<div class="footer">
+  <div class="footer-left">❄ Frostline Nation · Staff Handbook v3.0 · May 2026</div>
+  <div class="footer-right">Confidential — Internal use only</div>
+</div>
+
+</div><!-- /wrapper -->
 
 <script>
-document.querySelectorAll('.hb-qa').forEach(qa => {
-  const q = qa.querySelector('.hb-q');
-  const a = qa.querySelector('.hb-a');
-  const arrow = qa.querySelector('.hb-q-arrow');
+// Accordion
+document.querySelectorAll('.qa').forEach(qa => {
+  const q = qa.querySelector('.q');
+  const a = qa.querySelector('.a');
   q.addEventListener('click', () => {
-    const open = a.classList.toggle('open');
-    arrow.classList.toggle('open', open);
+    const isOpen = qa.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.qa.open').forEach(other => {
+      other.classList.remove('open');
+      other.querySelector('.a').classList.remove('open');
+    });
+    // Open clicked (if wasn't already)
+    if (!isOpen) {
+      qa.classList.add('open');
+      a.classList.add('open');
+    }
   });
 });
+
+// TOC smooth scroll
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 </script>
+</body>
+</html>
